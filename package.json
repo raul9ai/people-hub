@@ -8,7 +8,7 @@
     "build": "next build",
     "start": "next start",
     "ai": "bun scripts/mcp-builder.js",
-    "up": "bun cli/update-template.js",
+    "up": "bun scripts/update-template.js",
     "kata:manifest": "bun scripts/kata-manifest.ts",
     "api:sync": "bun scripts/sync-openapi.ts",
     "email:check": "bun scripts/email-checker.js",
