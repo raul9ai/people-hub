@@ -1,6 +1,6 @@
 # BIG PICTURE - Arquitectura Completa del Repositorio
 
-[![CI/CD Pipeline](https://github.com/gaslessqa/people-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/gaslessqa/people-hub/actions/workflows/ci.yml)
+[![CI/CD Pipeline](https://github.com/raul9ai/people-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/raul9ai/people-hub/actions/workflows/ci.yml)
 
 ## Estructura Visual Completa
 

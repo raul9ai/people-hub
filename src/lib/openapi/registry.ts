@@ -88,7 +88,7 @@ Session cookies are sent automatically from the browser after login.
       `.trim(),
       contact: {
         name: 'Development Team',
-        url: 'https://github.com/gaslessqa/people-hub',
+        url: 'https://github.com/raul9ai/people-hub',
       },
     },
     servers: [
