@@ -30,23 +30,21 @@ The user interface is in Spanish.
 
 ## 🔄 Status workflow
 
+**As a candidate**
+
 ```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> lead
-    lead --> applied
-    applied --> screening
-    screening --> interviewing
-    interviewing --> finalist
-    finalist --> offer
-    offer --> hired
+flowchart LR
+    lead --> applied --> screening --> interviewing --> finalist --> offer --> hired
+```
+
+**As an employee**
+
+```mermaid
+flowchart LR
     hired --> active
-    active --> probation
-    probation --> active
-    active --> on_leave
-    on_leave --> active
+    active <--> probation
+    active <--> on_leave
     active --> terminated
-    terminated --> [*]
 ```
 
 A candidate can be `rejected` at any stage before being hired, and can withdraw from most of them. The full set of rules is in [`status-machine.ts`](src/components/features/people/status-machine.ts).
