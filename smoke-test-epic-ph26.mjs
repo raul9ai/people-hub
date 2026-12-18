@@ -8,11 +8,15 @@ import { chromium } from 'playwright';
 const BASE_URL = 'http://localhost:3000';
 
 const USERS = {
-  superAdmin: { email: 'admin@peoplehub.dev',     password: 'Redacted1!',     role: 'super_admin' },
-  hrAdmin:    { email: 'hr@peoplehub.dev',         password: 'Redacted1!',     role: 'hr_admin' },
-  recruiter:  { email: 'recruiter@peoplehub.dev',  password: 'Redacted1!', role: 'recruiter' },
-  manager:    { email: 'manager@peoplehub.dev',    password: 'Redacted1!',   role: 'manager' },
+  superAdmin: { email: 'admin@peoplehub.dev',     password: process.env.SMOKE_SUPER_ADMIN_PASSWORD,     role: 'super_admin' },
+  hrAdmin:    { email: 'hr@peoplehub.dev',         password: process.env.SMOKE_HR_ADMIN_PASSWORD,     role: 'hr_admin' },
+  recruiter:  { email: 'recruiter@peoplehub.dev',  password: process.env.SMOKE_RECRUITER_PASSWORD, role: 'recruiter' },
+  manager:    { email: 'manager@peoplehub.dev',    password: process.env.SMOKE_MANAGER_PASSWORD,   role: 'manager' },
 };
+
+for (const [name, user] of Object.entries(USERS)) {
+  if (!user.password) throw new Error(`Missing password for ${name}: set the SMOKE_*_PASSWORD variables`);
+}
 
 const results = [];
 const pass = (s, c, d = '') => { results.push({ s, c, status: 'PASS', d }); console.log(`  ✅ PASS | ${c}${d ? ' — ' + d : ''}`); };

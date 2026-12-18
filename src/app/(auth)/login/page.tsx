@@ -25,11 +25,11 @@ import { PasswordInput } from '@/components/ui/password-input';
 
 const isDev = process.env.NODE_ENV === 'development';
 
-const demoCredentials = [
-  { email: 'admin@peoplehub.dev', password: 'Redacted1!', role: 'Super Admin' },
-  { email: 'hr@peoplehub.dev', password: 'Redacted1!', role: 'HR Admin' },
-  { email: 'recruiter@peoplehub.dev', password: 'Redacted1!', role: 'Recruiter' },
-  { email: 'manager@peoplehub.dev', password: 'Redacted1!', role: 'Manager' },
+const demoAccounts = [
+  { email: 'admin@peoplehub.dev', role: 'Super Admin' },
+  { email: 'hr@peoplehub.dev', role: 'HR Admin' },
+  { email: 'recruiter@peoplehub.dev', role: 'Recruiter' },
+  { email: 'manager@peoplehub.dev', role: 'Manager' },
 ];
 
 export default function LoginPage() {
@@ -58,11 +58,6 @@ export default function LoginPage() {
     router.refresh();
   };
 
-  const handleDemoLogin = (email: string, password: string) => {
-    form.setValue('email', email);
-    form.setValue('password', password);
-  };
-
   return (
     <div className="w-full max-w-md px-4" data-testid="loginPage">
       <Card className="shadow-xl">
@@ -76,22 +71,22 @@ export default function LoginPage() {
           <CardDescription>Plataforma de gestión de RRHH</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          {/* Demo credentials alert — development only */}
+          {/* Demo accounts, development only. Passwords are never stored in the code. */}
           {isDev && (
             <Alert className="bg-blue-50 border-blue-200">
               <Info className="h-4 w-4 text-blue-600" />
               <AlertTitle className="text-blue-800 text-sm font-medium">
-                Credenciales de Prueba
+                Cuentas de Prueba
               </AlertTitle>
               <AlertDescription className="text-blue-700 text-xs mt-2 space-y-1">
-                {demoCredentials.map(cred => (
+                {demoAccounts.map(account => (
                   <button
-                    key={cred.email}
+                    key={account.email}
                     type="button"
-                    onClick={() => handleDemoLogin(cred.email, cred.password)}
+                    onClick={() => form.setValue('email', account.email)}
                     className="block w-full text-left hover:bg-blue-100 p-1 rounded transition-colors"
                   >
-                    <span className="font-medium">{cred.role}:</span> {cred.email}
+                    <span className="font-medium">{account.role}:</span> {account.email}
                   </button>
                 ))}
               </AlertDescription>
