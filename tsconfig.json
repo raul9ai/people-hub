@@ -33,5 +33,5 @@
     "scripts/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", ".backups"]
+  "exclude": ["node_modules", ".backups", "cli"]
 }
